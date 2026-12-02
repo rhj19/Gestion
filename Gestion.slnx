@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Gestion.API/Gestion.API.csproj" />
+  <Project Path="Gestion.Application/Gestion.Application.csproj" />
+  <Project Path="Gestion.Domain/Gestion.Domain.csproj" />
+  <Project Path="Gestion.Infrastructure/Gestion.Infrastructure.csproj" />
+</Solution>
