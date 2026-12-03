@@ -15,5 +15,6 @@ namespace Gestion.Infrastructure.Presistance
         public DbSet<Ingredients> Ingredient => Set<Ingredients>();
         public DbSet<Plats> Plat => Set<Plats>();
         public DbSet<Recettes> Recette => Set<Recettes>();
+        public DbSet<RecetteIngredient> RecetteIngredients => Set<RecetteIngredient>();
     }
 }
