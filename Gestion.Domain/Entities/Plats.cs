@@ -14,7 +14,7 @@ namespace Gestion.Domain.Entities
         public Recettes Recettes { get; private set; } = null!;
 
 
-        public Plats (Guid id, string name, decimal price)
+        public Plats (Guid id, string name, decimal price, Guid recettesId, Recettes recettes)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentNullException("Ajouter un nom");
@@ -25,6 +25,8 @@ namespace Gestion.Domain.Entities
             Id = Guid.NewGuid();
             Name = name;
             Price = price;
+            Recettes = recettes;
+            RecettesId = recettesId;
         }
     }
 }
