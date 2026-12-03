@@ -10,7 +10,7 @@ namespace Gestion.Domain.Entities
         public Guid Id { get; private set; }
         public string Instructions { get; private set; }
         public Ingredients Ingredients { get; private set; }
-
+        public List<RecetteIngredient> RecetteIngredients { get; private set; } = [];
 
         public Recettes (Guid id, string instructions, Ingredients ingredients)
         {

@@ -7,9 +7,11 @@ namespace Gestion.Domain.Entities
 {
     public class Plats
     {
-        public Guid Id { get; set; }
-        public string Name { get; set; }
-        public decimal Price { get; set; }
+        public Guid Id { get; private set; }
+        public Guid RecettesId { get; private set; }
+        public string Name { get; private set; }
+        public decimal Price { get; private set; }
+        public Recettes Recettes { get; private set; } = null!;
 
 
         public Plats (Guid id, string name, decimal price)

@@ -21,6 +21,11 @@ namespace Gestion.Infrastructure.Presistance.Configuration
 
             builder.Property(p => p.Price)
                 .IsRequired();
+
+            builder.HasOne(p => p.Recettes)
+                .WithMany(r => r.plats)
+                .HasForeignKey(p => p.RecettesId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
