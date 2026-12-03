@@ -7,14 +7,16 @@ namespace Gestion.Domain.Entities
 {
     public class Recettes
     {
-        public Guid Id { get; set; }
-        public string Instructions { get; set; }
-        public Ingredients Ingredients { get; set; }
+        public Guid Id { get; private set; }
+        public string Instructions { get; private set; }
+        public Ingredients Ingredients { get; private set; }
+
 
         public Recettes (Guid id, string instructions, Ingredients ingredients)
         {
             if (string.IsNullOrWhiteSpace(instructions))
                 throw new ArgumentNullException("Ajouter des instructions");
+
 
             Id = Guid.NewGuid();
             Instructions = instructions;
