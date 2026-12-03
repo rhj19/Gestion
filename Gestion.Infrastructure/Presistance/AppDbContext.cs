@@ -16,5 +16,14 @@ namespace Gestion.Infrastructure.Presistance
         public DbSet<Plats> Plat => Set<Plats>();
         public DbSet<Recettes> Recette => Set<Recettes>();
         public DbSet<RecetteIngredient> RecetteIngredients => Set<RecetteIngredient>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.ApplyConfigurationsFromAssembly(
+                typeof(AppDbContext).Assembly
+            );
+        }
     }
 }

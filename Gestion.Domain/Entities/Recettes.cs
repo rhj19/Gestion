@@ -8,9 +8,10 @@ namespace Gestion.Domain.Entities
     public class Recettes
     {
         public Guid Id { get; private set; }
-        public string Instructions { get; private set; }
+        public string Instructions { get; private set; }= string.Empty;
         public Ingredients Ingredients { get; private set; }
         public List<RecetteIngredient> RecetteIngredients { get; private set; } = [];
+        public List<Plats> plats { get; private set; } = [];
 
         public Recettes (Guid id, string instructions, Ingredients ingredients)
         {
