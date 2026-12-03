@@ -12,6 +12,8 @@ namespace Gestion.Domain.Entities
         public string Types { get; private set; }
         public List<RecetteIngredient> RecetteIngredients { get; private set; } = [];
 
+        private Ingredients() { }
+
 
         public Ingredients(Guid id, string name, decimal price, string types)
         {
