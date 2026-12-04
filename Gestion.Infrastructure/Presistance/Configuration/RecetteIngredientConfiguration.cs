@@ -13,11 +13,6 @@ namespace Gestion.Infrastructure.Presistance.Configuration
         {
             builder.ToTable("RecetteIngredients");
 
-            builder.HasOne(ri => ri.Recettes)
-                .WithMany(r => r.RecetteIngredients)
-                .HasForeignKey(ri => ri.Recettes)
-                .OnDelete(DeleteBehavior.Restrict);
-
             builder.HasOne(ri => ri.Ingredients)
                 .WithMany(i => i.RecetteIngredients)
                 .HasForeignKey(i => i.IngredientId)
