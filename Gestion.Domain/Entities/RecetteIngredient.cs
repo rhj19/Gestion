@@ -6,19 +6,21 @@ namespace Gestion.Domain.Entities
 {
     public class RecetteIngredient
     {
-        public Guid RecettesId { get; private set; }
-        public Recettes Recettes { get; private set; } = null!;
+        public Guid Id { get; set; }
+        public Guid RecetteId { get; private set; }
+        public Recettes Recette { get; private set; } = null!;
         public Guid IngredientId { get; private set; }
-        public Ingredients Ingredients { get; private set; }= null!;
+        public Ingredients Ingredient { get; private set; }= null!;
 
         private RecetteIngredient() { }
 
-        public RecetteIngredient(Guid recettesId, Recettes recettes, Guid ingredientId, Ingredients ingredients)
+        public RecetteIngredient(Guid id, Guid recetteId, Recettes recette, Guid ingredientId, Ingredients ingredient)
         {
-            RecettesId = recettesId;
-            Recettes = recettes;
+            Id = id;
+            RecetteId = recetteId;
+            Recette = recette;
             IngredientId = ingredientId;
-            Ingredients = ingredients;
+            Ingredient = ingredient;
         }
     }
 }

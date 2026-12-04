@@ -13,6 +13,8 @@ namespace Gestion.Domain.Entities
         public decimal Price { get; private set; }
         public Recettes Recettes { get; private set; } = null!;
 
+        private Plats() { }
+
 
         public Plats (Guid id, string name, decimal price, Guid recettesId, Recettes recettes)
         {

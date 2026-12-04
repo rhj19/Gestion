@@ -26,11 +26,6 @@ namespace Gestion.Infrastructure.Presistance.Configuration
                 .IsRequired()
                 .HasMaxLength(50);
 
-            builder.HasMany(i => i.RecetteIngredients)
-                .WithOne(ri => ri.Ingredients)
-                .HasForeignKey(ri => ri.IngredientId)
-                .OnDelete(DeleteBehavior.Cascade);
-
         }
     }
 }
