@@ -7,12 +7,10 @@ namespace Gestion.Domain.Entities
     public class Ingredients
     {
         public Guid Id { get; private set; }
-        public string Name { get; private set; }
+        public string Name { get; private set; }=string.Empty;
         public decimal Price { get; private set; }
-        public string Types { get; private set; }
+        public string Types { get; private set; }= string.Empty;
         public List<RecetteIngredient> RecetteIngredients { get; private set; } = [];
-
-        private Ingredients() { }
 
 
         public Ingredients(Guid id, string name, decimal price, string types)
