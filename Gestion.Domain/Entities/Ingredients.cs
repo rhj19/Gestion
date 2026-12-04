@@ -10,9 +10,9 @@ namespace Gestion.Domain.Entities
         public string Name { get; private set; }=string.Empty;
         public decimal Price { get; private set; }
         public string Types { get; private set; }= string.Empty;
-        public List<RecetteIngredient> RecetteIngredients { get; private set; } = [];
+        public List<RecetteIngredient> RecetteIngredients { get; private set; } = new List<RecetteIngredient>();
 
-
+        private Ingredients() { }
         public Ingredients(Guid id, string name, decimal price, string types)
         {
             if(string.IsNullOrWhiteSpace(name)) 

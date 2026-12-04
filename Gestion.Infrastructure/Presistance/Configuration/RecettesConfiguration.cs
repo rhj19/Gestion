@@ -19,9 +19,6 @@ namespace Gestion.Infrastructure.Presistance.Configuration
                 .IsRequired()
                 .HasMaxLength(300);
 
-            builder.Property(r => r.Ingredients)
-                .IsRequired();
-
             builder.HasMany(r => r.RecetteIngredients)
                 .WithOne(ri => ri.Recettes)
                 .HasForeignKey(ri => ri.Recettes)
