@@ -7,10 +7,10 @@ namespace Gestion.Application.Interfaces
 {
     public interface IPlatsRepository
     {
-        Task<List<Plats>> GetAllAsync ();
-        Task<Plats> GetByIdAsync(Guid id);
-        Task AddAsync (Plats plat);
-        Task UpdateAsync (Plats plat);
-        Task DeleteAsync (Guid id);
+        Task<List<Plats>> GetAllPlatsAsync ();
+        Task<Plats> GetPlatsIdAsync(Guid id);
+        Task AddPlatsAsync (Plats plat);
+        Task UpdatePlatsAsync (Plats plat);
+        Task DeletePlatsAsync (Guid id);
     }
 }

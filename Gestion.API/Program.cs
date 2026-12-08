@@ -1,4 +1,6 @@
+using Gestion.Application.Interfaces;
 using Gestion.Infrastructure.Presistance;
+using Gestion.Infrastructure.Persistence.Repositories
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +13,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+builder.Services.AddScoped<IIngredientsRepository, IngredientsRepository>();
+builder.Services.AddScoped<IPlatsRepository, PlatsRepository>();
+builder.Services.AddScoped<IRecettesRepository, RecettesRepository>();
+
+
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

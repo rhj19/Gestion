@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Gestion.Infrastructure
 {
-    internal class DependancyInjection
+    public class DependancyInjection
     {
     }
 }
