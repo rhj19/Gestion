@@ -30,5 +30,12 @@ namespace Gestion.Domain.Entities
             Recettes = recettes;
             RecettesId = recettesId;
         }
+
+        public void Update(Guid id, string name, decimal price)
+        {
+            Id = id;
+            Name = name;
+            Price= price;
+        }
     }
 }

@@ -9,8 +9,8 @@ namespace Gestion.Domain.Entities
     {
         public Guid Id { get; private set; }
         public string Instructions { get; private set; }= string.Empty;
-        public List<RecetteIngredient> RecetteIngredients { get; private set; } = new List<RecetteIngredient>();
-        public List<Plats> plats { get; private set; } = new List<Plats>();
+        public List<RecetteIngredient> RecetteIngredients { get; set; } = new List<RecetteIngredient>();
+        public List<Plats> plats { get; set; } = new List<Plats>();
 
         private Recettes() { }
         public Recettes (Guid id, string instructions)
@@ -20,6 +20,12 @@ namespace Gestion.Domain.Entities
 
 
             Id = Guid.NewGuid();
+            Instructions = instructions;
+        }
+
+        public void Update(Guid id, string instructions)
+        {
+            Id = id;
             Instructions = instructions;
         }
     }

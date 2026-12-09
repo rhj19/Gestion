@@ -1,6 +1,6 @@
 using Gestion.Application.Interfaces;
 using Gestion.Infrastructure.Presistance;
-using Gestion.Infrastructure.Persistence.Repositories
+using Gestion.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

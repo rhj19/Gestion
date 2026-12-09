@@ -6,7 +6,7 @@ namespace Gestion.Domain.Entities
 {
     public class RecetteIngredient
     {
-        public Guid Id { get; set; }
+        public Guid Id { get; private set; }
         public Guid RecetteId { get; private set; }
         public Recettes Recette { get; private set; } = null!;
         public Guid IngredientId { get; private set; }

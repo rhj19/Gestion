@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 
 namespace Gestion.Domain.Entities
@@ -26,6 +27,14 @@ namespace Gestion.Domain.Entities
             Id = Guid.NewGuid();
             Name = name;
             Price = price;
+            Types = types;
+        }
+
+        public void Update(Guid id, string name, decimal price, string types)
+        {
+            Id = id; 
+            Name = name; 
+            Price = price; 
             Types = types;
         }
     }
