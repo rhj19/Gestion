@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Recettes.Requests
+namespace Gestion.Application.Features.Recette.Requests
 {
     public record UpdateRecettesrequest(string Instructions);
 }

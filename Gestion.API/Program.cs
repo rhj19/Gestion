@@ -17,6 +17,9 @@ builder.Services.AddScoped<IIngredientsRepository, IngredientsRepository>();
 builder.Services.AddScoped<IPlatsRepository, PlatsRepository>();
 builder.Services.AddScoped<IRecettesRepository, RecettesRepository>();
 
+builder.Services.AddControllers();
+
+
 
 var app = builder.Build();
 

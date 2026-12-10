@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Recettes.Commands.UpdateRecette
+namespace Gestion.Application.Features.Recette.Commands.UpdateRecette
 {
     public class UpdateRecetteCommandHandler(IRecettesRepository recettesRepository)
         : IRequestHandler<UpdateRecetteCommand, bool>

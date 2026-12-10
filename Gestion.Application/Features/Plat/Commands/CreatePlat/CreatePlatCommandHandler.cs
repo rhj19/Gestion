@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Plats.Commands.CreatePlat
+namespace Gestion.Application.Features.Plat.Commands.CreatePlat
 {
     public class CreatePlatCommandHandler(IPlatsRepository platsRepository)
         : IRequestHandler<CreatePlatsCommands, Guid>
@@ -13,11 +13,8 @@ namespace Gestion.Application.Features.Plats.Commands.CreatePlat
         public async Task<Guid> Handle(
             CreatePlatsCommands request , CancellationToken cancellationToken)
         {
-            var plats = new Plats(request.Name, request.Price)
-            {
-                Name = request.Name,
-                Price = request.Price
-            };
+            var plats = new Plats(Guid.NewGuid(), request.Name, request.Price, request.RecettesId, request.recettes);
+            
 
             await platsRepository.AddPlatsAsync(plats);
 

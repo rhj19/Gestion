@@ -1,11 +1,11 @@
-﻿using Gestion.Application.Features.Plats.Responses;
+﻿using Gestion.Application.Features.Plat.Responses;
 using Gestion.Application.Interfaces;
 using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Plats.Queries.GetPlats
+namespace Gestion.Application.Features.Plat.Queries.GetPlats
 {
     public class GetPlatsQueryHandler(IPlatsRepository platsRepository)
         : IRequestHandler<GetPlatsQuery, List<PlatsListReponse>>

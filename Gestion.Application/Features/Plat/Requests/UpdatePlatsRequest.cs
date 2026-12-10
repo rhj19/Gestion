@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Plats.Requests
+namespace Gestion.Application.Features.Plat.Requests
 {
     public record UpdatePlatsRequest(string Name, decimal Price);
 }

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Recettes.Commands.DeleteRecette
+namespace Gestion.Application.Features.Recette.Commands.DeleteRecette
 {
     public class DeleteRecetteCommande(Guid Id) : IRequest<bool>
     {

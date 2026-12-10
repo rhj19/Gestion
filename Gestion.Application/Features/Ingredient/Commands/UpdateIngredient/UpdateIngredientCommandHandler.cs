@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Ingredients.Commands.UpdateIngredient
+namespace Gestion.Application.Features.Ingredient.Commands.UpdateIngredient
 {
     public class UpdateIngredientCommandHandler(IIngredientsRepository ingredientsRepository)
         : IRequestHandler<UpdateIngredientCommand, bool>

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Ingredients.Commands.CreateIngredient
+namespace Gestion.Application.Features.Ingredient.Commands.CreateIngredient
 {
     public class CreateIngredientsCommands : IRequest<Guid>
     {

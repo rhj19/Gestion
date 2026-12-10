@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Gestion.Application.Features.Plats.Commands.UpdatePlat
+namespace Gestion.Application.Features.Plat.Commands.UpdatePlat
 {
     internal class UptadePlatCommantHandler(IPlatsRepository platsRepository)
         : IRequestHandler<UpdatePlatCommand, bool>
