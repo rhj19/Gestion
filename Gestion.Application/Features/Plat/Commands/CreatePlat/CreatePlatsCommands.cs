@@ -11,6 +11,6 @@ namespace Gestion.Application.Features.Plat.Commands.CreatePlat
         public string Name { get; set; } = string.Empty;
         public decimal Price { get; set; }
         public Guid RecettesId { get; set; }
-        public Recettes recettes { get; set; }
+        public required Recettes recettes { get; set; }
     }
 }

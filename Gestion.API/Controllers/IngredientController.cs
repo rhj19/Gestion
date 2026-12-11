@@ -3,8 +3,7 @@ using Gestion.Application.Features.Ingredient.Commands.DeleteIngredient;
 using Gestion.Application.Features.Ingredient.Commands.UpdateIngredient;
 using Gestion.Application.Features.Ingredient.Queries.GetIngredients;
 using Gestion.Application.Features.Ingredient.Queries.GetIngredientsById;
-using Gestion.Application.Features.Ingredient.Requests;
-using Gestion.Application.Features.Ingredient.Responses;
+using Gestion.API.Requests.Ingredient;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,21 +13,28 @@ namespace Gestion.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class IngredientController(ISender sender) : ControllerBase
+    public class IngredientController(IMediator _mediator) : ControllerBase
     {
         // GET: api/<IngredientController>
+        //[HttpGet]
+        //public async Task<IActionResult> GetAllIngredient()
+        //{
+        //    List<IngredientListResponse> ingredient = await sender.Send(new GetIngredientQuery());
+        //    return Ok(ingredient);
+        //}
         [HttpGet]
-        public async Task<IActionResult> GetAllIngredient()
+        public async Task<IActionResult> GetAll([FromQuery] GetIngredientQuery query)
         {
-            List<IngredientListResponse> ingredient = await sender.Send(new GetIngredientQuery());
-            return Ok(ingredient);
+
+            var result = await _mediator.Send(query);
+            return Ok(result);
         }
 
         // GET api/<IngredientController>/5
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetIngredientById(Guid id)
+        public async Task<IActionResult> GetIngredientById([FromRoute] GetIngredientByIdQuery query)
         {
-            IngredientsResponse ingredient = await sender.Send(new GetIngredientByIdQuery(id));
+            var ingredient = await _mediator.Send(query);
 
             if(ingredient is null)
                 return NotFound();
@@ -37,7 +43,7 @@ namespace Gestion.API.Controllers
 
         // POST api/<IngredientController>
         [HttpPost]
-        public async Task<IActionResult> CreateIngredient(CreateIngredientRequest request)
+        public async Task<IActionResult> CreateIngredient([FromBody] CreateIngredientRequest request)
         {
             CreateIngredientsCommands command = new()
             {
@@ -46,14 +52,14 @@ namespace Gestion.API.Controllers
                 Types = request.Types
             };
 
-            Guid Id = await sender.Send(command);
+            Guid Id = await _mediator.Send(command);
 
             return Created($"/API/Plats/{Id} ", Id);
         }
 
         // PUT api/<IngredientController>/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateIngredient(Guid id, UpdateIngredientRequest request)
+        public async Task<IActionResult> UpdateIngredient([FromRoute] Guid id,[FromBody] UpdateIngredientRequest request)
         {
             UpdateIngredientCommand command = new()
             {
@@ -63,7 +69,7 @@ namespace Gestion.API.Controllers
                 Types= request.Types
             };
 
-            await sender.Send(command);
+            await _mediator.Send(command);
 
             return NoContent();
             
@@ -72,9 +78,9 @@ namespace Gestion.API.Controllers
 
         // DELETE api/<IngredientController>/5
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteRecette(Guid id)
+        public async Task<IActionResult> DeleteRecette([FromRoute] Guid id)
         {
-            bool Found = await sender.Send(new DeleteIngredientCommand(id));
+            bool Found = await _mediator.Send(new DeleteIngredientCommand(id));
 
             if(!Found)
                 return NotFound();

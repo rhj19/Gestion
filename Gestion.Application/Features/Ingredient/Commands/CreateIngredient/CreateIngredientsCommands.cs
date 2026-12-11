@@ -7,9 +7,9 @@ namespace Gestion.Application.Features.Ingredient.Commands.CreateIngredient
 {
     public class CreateIngredientsCommands : IRequest<Guid>
     {
-        public string Name { get; private set; } = string.Empty;
-        public decimal Price { get; private set; }
-        public string Types { get; private set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public decimal Price { get; set; }
+        public string Types { get; set; } = string.Empty;
 
     }
 }

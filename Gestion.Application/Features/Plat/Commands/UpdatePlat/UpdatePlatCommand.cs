@@ -5,10 +5,10 @@ using System.Text;
 
 namespace Gestion.Application.Features.Plat.Commands.UpdatePlat
 {
-    public class UpdatePlatCommand(Guid Id, string Name, decimal Price) : IRequest<bool>
+    public class UpdatePlatCommand : IRequest<bool>
     {
-        public Guid Id { get; set; } = Id;
-        public string Name { get; set; } = Name;
-        public decimal Price { get; set; } = Price;
+        public Guid Id { get; set; } 
+        public required string Name { get; set; } 
+        public decimal Price { get; set; } 
     }
 }

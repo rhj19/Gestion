@@ -3,8 +3,7 @@ using Gestion.Application.Features.Plat.Commands.DeletePlat;
 using Gestion.Application.Features.Plat.Commands.UpdatePlat;
 using Gestion.Application.Features.Plat.Queries.GetPlats;
 using Gestion.Application.Features.Plat.Queries.GetPlatsById;
-using Gestion.Application.Features.Plat.Requests;
-using Gestion.Application.Features.Plat.Responses;
+using Gestion.API.Requests.Plat;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,21 +13,21 @@ namespace Gestion.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class PlatController(ISender sender) : ControllerBase
+    public class PlatController(IMediator _mediator) : ControllerBase
     {
         // GET: api/<PlatController>
         [HttpGet]
-        public async Task<IActionResult> GetAllPlats()
+        public async Task<IActionResult> GetAllPlats([FromQuery] GetPlatsQuery query)
         {
-            List<PlatsListReponse> plats = await sender.Send(new GetPlatsQuery());
+            var plats = await _mediator.Send(query);
             return Ok(plats);
         }
 
         // GET api/<PlatController>/5
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetByPlatId(Guid Id)
+        public async Task<IActionResult> GetByPlatId([FromRoute] Guid Id, [FromQuery] GetPlatsByIdQuery query)
         {
-            PlatsReponse plats = await sender.Send(new GetPlatsByIdQuery(Id));
+            var plats = await _mediator.Send(query);
 
             if (plats is null)
                 return NotFound();
@@ -37,7 +36,7 @@ namespace Gestion.API.Controllers
 
         // POST api/<PlatController>
         [HttpPost]
-        public async Task<IActionResult> CreatePlat(CreatePlatsRequest request)
+        public async Task<IActionResult> CreatePlat([FromBody] CreatePlatRequest request)
         {
             CreatePlatsCommands commands = new()
             {
@@ -47,14 +46,14 @@ namespace Gestion.API.Controllers
                 RecettesId = request.RecettesId
             };
 
-            Guid Id = await sender.Send(commands);
+            Guid Id = await _mediator.Send(commands);
 
             return Created($"/API/Plats/{Id} ", Id);
         }
 
         // PUT api/<PlatController>/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdatePlat(Guid id, UpdatePlatsRequest request)
+        public async Task<IActionResult> UpdatePlat([FromRoute] Guid id, [FromBody] UpdatePlatRequest request)
         {
             UpdatePlatCommand command = new()
             {
@@ -63,16 +62,16 @@ namespace Gestion.API.Controllers
                 Price = request.Price
             };
 
-            await sender.Send(command);
+            await _mediator.Send(command);
 
             return NoContent();
         }
 
         // DELETE api/<PlatController>/5
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeletePlat(Guid id)
+        public async Task<IActionResult> DeletePlat([FromRoute] Guid id)
         {
-            bool found = await sender.Send(new DeletePlatCommand(id));
+            bool found = await _mediator.Send(new DeletePlatCommand(id));
 
             if(!found)
                 return NotFound();

@@ -1,5 +1,4 @@
-﻿using Gestion.Application.Features.Recette.Responses;
-using Gestion.Application.Interfaces;
+﻿using Gestion.Application.Interfaces;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -8,13 +7,13 @@ using System.Text;
 namespace Gestion.Application.Features.Recette.Queries.GetRecettes
 {
     public class GetRecettesQueryHandler (IRecettesRepository recettesRepository)
-        : IRequestHandler<GetRecettesQuery, List<RecettesListResponse>>
+        : IRequestHandler<GetRecettesQuery, List<GetRecetteResponse>>
     {
-        public async Task<List<RecettesListResponse>> Handle(GetRecettesQuery request, CancellationToken cancellationToken)
+        public async Task<List<GetRecetteResponse>> Handle(GetRecettesQuery request, CancellationToken cancellationToken)
         {
             var recettes = await recettesRepository.GetAllRecettesAsync();
 
-            return recettes.Select(r => new RecettesListResponse(
+            return recettes.Select(r => new GetRecetteResponse(
                 r.Id,
                 r.Instructions
             )).ToList();

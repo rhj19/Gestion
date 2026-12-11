@@ -5,9 +5,9 @@ using System.Text;
 
 namespace Gestion.Application.Features.Recette.Commands.UpdateRecette
 {
-    public class UpdateRecetteCommand(Guid Id,string Instructions) : IRequest<bool>
+    public class UpdateRecetteCommand : IRequest<bool>
     {
-        public Guid Id { get; set; } = Id;
-        public string Instructions { get; set; } = Instructions;
+        public Guid Id { get; set; } 
+        public required string Instructions { get; set; } 
     }
 }

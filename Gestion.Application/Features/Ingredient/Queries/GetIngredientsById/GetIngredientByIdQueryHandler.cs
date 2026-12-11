@@ -1,5 +1,4 @@
-﻿using Gestion.Application.Features.Ingredient.Responses;
-using Gestion.Application.Interfaces;
+﻿using Gestion.Application.Interfaces;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -8,16 +7,16 @@ using System.Text;
 namespace Gestion.Application.Features.Ingredient.Queries.GetIngredientsById
 {
     internal class GetIngredientByIdQueryHandler(IIngredientsRepository ingredientsRepository)
-        : IRequestHandler<GetIngredientByIdQuery, IngredientsResponse>
+        : IRequestHandler<GetIngredientByIdQuery, GetIngredientByIdResponse>
     {
-        public async Task<IngredientsResponse> Handle(GetIngredientByIdQuery request, CancellationToken cancellationToken)
+        public async Task<GetIngredientByIdResponse> Handle(GetIngredientByIdQuery request, CancellationToken cancellationToken)
         {
             var ingredient = await ingredientsRepository.GetByIdAsync(request.Id);
 
             if (ingredient is null)
                 return null;
 
-            return new IngredientsResponse(
+            return new GetIngredientByIdResponse(
                 ingredient.Id,
                 ingredient.Name,
                 ingredient.Price,

@@ -24,7 +24,6 @@ namespace Gestion.Infrastructure.Persistence.Repositories
         public async Task AddRecettesAsync(Recettes recettes)
         {
             await context.Recette.AddAsync(recettes);
-            await context.SaveChangesAsync();
         }
 
         public async Task DeleteRecettesAsync(Guid id)
@@ -33,13 +32,12 @@ namespace Gestion.Infrastructure.Persistence.Repositories
             if(recette != null)
             {
                 context.Recette.Remove(recette);
-                await context.SaveChangesAsync();
             }
         }
 
         public async Task UpdateRecettesAsync(Recettes recettes)
         {
-
+            context.Recette.Update(recettes);
         }
 
     }

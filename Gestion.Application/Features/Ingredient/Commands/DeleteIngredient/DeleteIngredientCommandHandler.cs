@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Gestion.Application.Features.Ingredient.Commands.DeleteIngredient
 {
-    public class DeleteIngredientCommandHandler(IIngredientsRepository ingredientsRepository)
+    public class DeleteIngredientCommandHandler(IIngredientsRepository ingredientsRepository, IUnitOfWork unitOfWork)
         : IRequestHandler<DeleteIngredientCommand, bool>
     {
         public async Task<bool> Handle(DeleteIngredientCommand request,  CancellationToken cancellationToken)
@@ -16,6 +16,10 @@ namespace Gestion.Application.Features.Ingredient.Commands.DeleteIngredient
 
             if( ingredient == null )
                 return false;
+
+            await ingredientsRepository.DeleteAsync(request.Id);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return true;
         }

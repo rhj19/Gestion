@@ -26,7 +26,6 @@ namespace Gestion.Infrastructure.Persistence.Repositories
             if(ingredient != null)
             {
                 context.Remove(ingredient);
-                await context.SaveChangesAsync();
             }
 
         }
@@ -34,13 +33,11 @@ namespace Gestion.Infrastructure.Persistence.Repositories
         public async Task AddAsync(Ingredients ingredient)
         {
             await context.Ingredient.AddAsync(ingredient);
-            await context.SaveChangesAsync();
         }
 
         public async Task UpdateAsync(Ingredients ingredient)
         {
             context.Ingredient.Update(ingredient);
-            await context.SaveChangesAsync();
         }
     }
 }
