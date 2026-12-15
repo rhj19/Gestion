@@ -9,7 +9,7 @@ using System.Text;
 
 namespace Gestion.Application.Features.Recette.Commands.CreateRecette
 {
-    public class CreateRecetteCommandHandler(IRecettesRepository recettesRepository)
+    public class CreateRecetteCommandHandler(IRecettesRepository recettesRepository, IUnitOfWork unitOfWork)
         : IRequestHandler<CreateRecettesCommands, Guid>
     {
         public async Task<Guid> Handle(
@@ -19,6 +19,8 @@ namespace Gestion.Application.Features.Recette.Commands.CreateRecette
            
 
             await recettesRepository.AddRecettesAsync(recettes);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return recettes.Id;
   

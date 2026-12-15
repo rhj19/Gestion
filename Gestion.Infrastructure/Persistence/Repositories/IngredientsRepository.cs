@@ -10,9 +10,56 @@ namespace Gestion.Infrastructure.Persistence.Repositories
 {
     public class IngredientsRepository(AppDbContext context) : IIngredientsRepository
     {
-        public async Task<List<Ingredients>> GetAllAsync()
+        public async Task<List<Ingredients>> GetAllAsync(
+            string? Name,
+            string? Types,
+            string? SortBy,
+            string? SortDirection,
+            int PageNumber,
+            int PageSize)
         {
-            return await context.Ingredient.ToListAsync();
+            IQueryable<Ingredients> query = context.Ingredient.AsNoTracking();
+
+            bool descending = SortDirection?.ToLower() == "desc";
+
+            if (!string.IsNullOrWhiteSpace(Name))
+            {
+                query = query.Where(i => i.Name.Contains(Name));
+            }
+
+            if(!string.IsNullOrWhiteSpace(Types))
+            {
+                query = query.Where(i => i.Types == Types);
+            }
+
+            switch(SortBy?.ToLower())
+            {
+                case "name":
+                    query = descending
+                        ? query.OrderByDescending(i => i.Name)
+                        : query.OrderBy(i => i.Name);
+                    break;
+
+                case "price":
+                    query = descending
+                        ? query.OrderByDescending(i => i.Price)
+                        : query.OrderBy(i => i.Price);
+                    break;
+
+                case "types":
+                    query = descending
+                        ? query.OrderByDescending(i => i.Types)
+                        : query.OrderBy(i => i.Types);
+                    break;
+            }
+
+            int skip = (PageNumber - 1)* PageSize;
+
+            query = query
+                .Skip(skip)
+                .Take(PageSize);
+
+            return await query.ToListAsync();
         }
 
         public async Task<Ingredients> GetByIdAsync(Guid id)

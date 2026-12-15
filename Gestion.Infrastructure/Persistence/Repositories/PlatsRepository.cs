@@ -10,9 +10,28 @@ namespace Gestion.Infrastructure.Persistence.Repositories
 {
     public class PlatsRepository(AppDbContext context) : IPlatsRepository
     {
-        public async Task<List<Plats>> GetAllPlatsAsync()
+        public async Task<List<Plats>> GetAllPlatsAsync(
+            string? Name,
+            string? SortBy,
+            string? SortDirection)
         {
-            return await context.Plat.ToListAsync();
+            IQueryable<Plats> query = context.Plat.AsNoTracking();
+
+            bool descending = SortDirection?.ToLower() == "desc";
+
+            if (!string.IsNullOrWhiteSpace(Name))
+            {
+                query = query.Where(p => p.Name.Contains(Name));
+            }
+
+            if(SortBy?.ToLower() == Name)
+            {
+                query = descending
+                    ? query.OrderByDescending(p => p.Name)
+                    : query.OrderBy(p => p.Name);
+            }
+
+            return await query.ToListAsync();
         }
 
         public async Task<Plats> GetPlatsIdAsync(Guid id)
@@ -27,20 +46,17 @@ namespace Gestion.Infrastructure.Persistence.Repositories
             if(recettes != null)
             {
                 context.Remove(recettes);
-                await context.SaveChangesAsync();
             }
         }
 
         public async Task AddPlatsAsync(Plats plat)
         {
             await context.Plat.AddAsync(plat);
-            await context.SaveChangesAsync();
         }
 
         public async Task UpdatePlatsAsync(Plats plat)
         {
             context.Plat.Update(plat);
-            await  context.SaveChangesAsync();
         }
     }
 }

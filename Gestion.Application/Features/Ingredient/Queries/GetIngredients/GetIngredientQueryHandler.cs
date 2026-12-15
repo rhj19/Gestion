@@ -11,7 +11,13 @@ namespace Gestion.Application.Features.Ingredient.Queries.GetIngredients
     {
         public async Task<List<GetIngredientResponse>> Handle(GetIngredientQuery request, CancellationToken cancellationToken)
         {
-            var ingredient = await ingredientsRepository.GetAllAsync();
+            var ingredient = await ingredientsRepository.GetAllAsync(
+                request.Name,
+                request.Types,
+                request.SortBy,
+                request.SortDirection,
+                request.PageNumber,
+                request.PageSize);
 
             return ingredient.Select(i => new GetIngredientResponse(
                 i.Id,

@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Gestion.Application.Features.Recette.Commands.UpdateRecette
 {
-    public class UpdateRecetteCommandHandler(IRecettesRepository recettesRepository)
+    public class UpdateRecetteCommandHandler(IRecettesRepository recettesRepository, IUnitOfWork unitOfWork)
         : IRequestHandler<UpdateRecetteCommand, bool>
     {
         public async Task<bool> Handle(UpdateRecetteCommand request, CancellationToken cancellationToken)
@@ -19,6 +19,8 @@ namespace Gestion.Application.Features.Recette.Commands.UpdateRecette
             recettes.Update(request.Id, request.Instructions);
 
             await recettesRepository.UpdateRecettesAsync(recettes);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return true;
         }

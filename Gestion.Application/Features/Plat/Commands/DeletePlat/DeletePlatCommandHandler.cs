@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Gestion.Application.Features.Plat.Commands.DeletePlat
 {
-    public class DeletePlatCommandHandler(IPlatsRepository platsRepository)
+    public class DeletePlatCommandHandler(IPlatsRepository platsRepository, IUnitOfWork unitOfWork)
         : IRequestHandler<DeletePlatCommand, bool>
     {
         public async Task<bool> Handle (DeletePlatCommand request,  CancellationToken cancellationToken)
@@ -15,6 +15,10 @@ namespace Gestion.Application.Features.Plat.Commands.DeletePlat
 
             if(plats == null)
                 return false;
+
+            await platsRepository.DeletePlatsAsync(request.Id);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return true;
         }

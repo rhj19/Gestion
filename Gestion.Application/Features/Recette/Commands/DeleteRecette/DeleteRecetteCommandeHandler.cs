@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Gestion.Application.Features.Recette.Commands.DeleteRecette
 {
-    public class DeleteRecetteCommandeHandler(IRecettesRepository recettesRepository)
+    public class DeleteRecetteCommandeHandler(IRecettesRepository recettesRepository, IUnitOfWork unitOfWork)
         : IRequestHandler<DeleteRecetteCommande, bool>
     {
         public async Task<bool> Handle(DeleteRecetteCommande request , CancellationToken cancellationToken)
@@ -15,6 +15,11 @@ namespace Gestion.Application.Features.Recette.Commands.DeleteRecette
 
             if(recettes == null)
                 return false;
+
+            await recettesRepository.DeleteRecettesAsync(request.Id);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+
             return true;
         }
     }

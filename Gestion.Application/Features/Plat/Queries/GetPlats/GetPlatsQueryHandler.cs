@@ -11,7 +11,8 @@ namespace Gestion.Application.Features.Plat.Queries.GetPlats
     {
         public async Task<List<GetPlatResponse>> Handle(GetPlatsQuery request, CancellationToken cancellationToken)
         {
-            var plats = await platsRepository.GetAllPlatsAsync();
+            var plats = await platsRepository.GetAllPlatsAsync(
+                request.Name);
 
             return plats.Select(p => new GetPlatResponse(
                 p.Id,

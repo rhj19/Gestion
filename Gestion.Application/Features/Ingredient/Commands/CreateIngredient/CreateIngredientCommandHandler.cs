@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Gestion.Application.Features.Ingredient.Commands.CreateIngredient
 {
-    public class CreateIngredientCommandHandler(IIngredientsRepository ingredientsRepository)
+    public class CreateIngredientCommandHandler(IIngredientsRepository ingredientsRepository, IUnitOfWork unitOfWork)
         : IRequestHandler<CreateIngredientsCommands, Guid>
     {
         public async Task<Guid> Handle(
@@ -17,6 +17,8 @@ namespace Gestion.Application.Features.Ingredient.Commands.CreateIngredient
 
 
             await ingredientsRepository.AddAsync(ingredient);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return ingredient.Id;
         }

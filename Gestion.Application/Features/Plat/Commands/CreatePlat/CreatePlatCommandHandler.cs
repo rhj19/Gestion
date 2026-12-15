@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Gestion.Application.Features.Plat.Commands.CreatePlat
 {
-    public class CreatePlatCommandHandler(IPlatsRepository platsRepository)
+    public class CreatePlatCommandHandler(IPlatsRepository platsRepository, IUnitOfWork unitOfWork)
         : IRequestHandler<CreatePlatsCommands, Guid>
     {
         public async Task<Guid> Handle(
@@ -17,6 +17,8 @@ namespace Gestion.Application.Features.Plat.Commands.CreatePlat
             
 
             await platsRepository.AddPlatsAsync(plats);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return plats.Id;
         }
