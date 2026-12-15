@@ -1,9 +1,11 @@
-﻿using Gestion.Application.Features.Ingredient.Commands.CreateIngredient;
+﻿using Gestion.API.Common;
+using Gestion.API.Requests.Ingredient;
+using Gestion.Application.Features.Ingredient.Commands.CreateIngredient;
 using Gestion.Application.Features.Ingredient.Commands.DeleteIngredient;
 using Gestion.Application.Features.Ingredient.Commands.UpdateIngredient;
 using Gestion.Application.Features.Ingredient.Queries.GetIngredients;
 using Gestion.Application.Features.Ingredient.Queries.GetIngredientsById;
-using Gestion.API.Requests.Ingredient;
+using Gestion.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,7 +29,16 @@ namespace Gestion.API.Controllers
         {
 
             var result = await _mediator.Send(query);
-            return Ok(result);
+
+            var response = new ApiResponse<List<GetIngredientResponse>>
+            {
+                Success = true,
+                Message = "Ingrédients récupérés avec succès",
+                Data = result,
+                Errors = null
+            };
+
+            return Ok(response);
         }
 
         // GET api/<IngredientController>/5
